@@ -3,7 +3,19 @@
 
 package uk.ac.westminster.products_api;
 
-public class PhysicalProduct extends Product {
+public class PhysicalProduct extends Product implements Discountable{
+
+    private double discountedPrice;
+
+    @Override
+    public void applyDiscount(double rate) {
+        applyDiscount(rate);
+    }
+
+    @Override
+    public double getDiscountedPrice() {
+        return discountedPrice;
+    }
 
     private double weightKg;
     private String dimensions;
@@ -24,5 +36,11 @@ public class PhysicalProduct extends Product {
 
     public String getDimensions() {
         return dimensions;
+    }
+
+    @Override
+    public String getSummary(){
+        return "Physical Product: " + getName()
+                + "| Weight(Kg): " + getWeightKg();
     }
 }

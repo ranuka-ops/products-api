@@ -1,6 +1,6 @@
 package uk.ac.westminster.products_api;
 
-public class Product {
+public abstract class Product {
 
     private Long id;
     private String name;
@@ -13,6 +13,10 @@ public class Product {
         this.name=name;
         this.price=price;
     }
+
+    // No body. Product cannot answer this question,
+    // so every concrete subclass MUST answer it.
+    public abstract String getSummary();
 
     public Long getId() { return id; }
 
@@ -31,4 +35,5 @@ public class Product {
     public void setPrice(double price) {
         this.price = price;
     }
+
 }

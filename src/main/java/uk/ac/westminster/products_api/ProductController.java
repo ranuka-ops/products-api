@@ -23,15 +23,16 @@ public class ProductController {
         return productService.getProductById(id).orElse(null);
     }
 
+    // Temporary fix: Jackson cannot build an abstract Product class from JSON.
     @PostMapping("/products")
     public Product addProduct(@RequestBody DigitalProduct product){
         return productService.addProduct(product);
     }
 
-    @GetMapping("/{id}")
-    public Product getById(@PathVariable Long id){
-        return new Product(id, "Laptop",999.99);
-    }
+    //@GetMapping("/{id}")
+    //public Product getById(@PathVariable Long id){
+    //    return new PhysicalProduct(id, "Laptop",999.99);
+    //}
 
     @DeleteMapping("/products/{id}")
     public void deleteProduct(@PathVariable Long id) {
@@ -43,4 +44,8 @@ public class ProductController {
         return productService.findByName(name);
     }
 
+    @GetMapping("/products/summaries")
+    public List<String> getSummaries() {
+        return productService.getAllSummaries();
+    }
 }
