@@ -10,21 +10,24 @@ import java.util.List;
 
 public class ProductController {
 
-    @Autowired
-    private ProductService productService;
+    private final ProductService productService;
+
+    public ProductController(ProductService productService) {
+        this.productService = productService;
+    }
 
     @GetMapping("/products")
     public List<Product> getAllProducts(){
         return productService.getAllProducts();
     }
 
-    @GetMapping("/products/{id}")
+    @GetMapping("{id}")
     public Product getProductById(@PathVariable Long id){
-        return productService.getProductById(id).orElse(null);
+        return productService.getProductById(id);
     }
 
     // Temporary fix: Jackson cannot build an abstract Product class from JSON.
-    @PostMapping("/products")
+    @PostMapping
     public Product addProduct(@RequestBody DigitalProduct product){
         return productService.addProduct(product);
     }
@@ -34,17 +37,17 @@ public class ProductController {
     //    return new PhysicalProduct(id, "Laptop",999.99);
     //}
 
-    @DeleteMapping("/products/{id}")
+    @DeleteMapping("{id}")
     public void deleteProduct(@PathVariable Long id) {
         productService.deleteProduct(id);
     }
 
-    @GetMapping("/products/search")
+    @GetMapping("search")
     public List<Product> search(@RequestParam String name) {
         return productService.findByName(name);
     }
 
-    @GetMapping("/products/summaries")
+    @GetMapping("summaries")
     public List<String> getSummaries() {
         return productService.getAllSummaries();
     }

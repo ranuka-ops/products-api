@@ -6,19 +6,18 @@ package uk.ac.westminster.products_api;
 public class PhysicalProduct extends Product implements Discountable{
 
     private double discountedPrice;
+    private double weightKg;
+    private String dimensions;
 
     @Override
     public void applyDiscount(double rate) {
-        applyDiscount(rate);
+        this.discountedPrice = getPrice() * (1 - rate);;
     }
 
     @Override
     public double getDiscountedPrice() {
         return discountedPrice;
     }
-
-    private double weightKg;
-    private String dimensions;
 
     public PhysicalProduct(){
         super();
