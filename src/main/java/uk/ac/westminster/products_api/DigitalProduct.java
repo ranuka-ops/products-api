@@ -4,15 +4,6 @@ public class DigitalProduct extends Product implements Discountable{
 
     private double discountedPrice;
 
-    @Override
-    public void applyDiscount(double rate) {
-        discountedPrice = discountedPrice + rate;
-    }
-    @Override
-    public double getDiscountedPrice() {
-        return discountedPrice;
-    }
-
     private String downloadUrl;
     private double fileSizeMB;
 
@@ -22,9 +13,23 @@ public class DigitalProduct extends Product implements Discountable{
     public DigitalProduct(Long id, String name, double price,
                           String downloadUrl, double fileSizeMB) {
         super(id, name, price);
+        this.discountedPrice = price;
         this.downloadUrl = downloadUrl;
         this.fileSizeMB = fileSizeMB;
     }
+
+    @Override
+    public void applyDiscount(double rate) {
+        if (rate < 0 || rate > 0.20) {
+            throw new IllegalArgumentException("Discount must be between 0 and 20%");
+        }
+        this.discountedPrice = getPrice() * (1 - rate);
+    }
+    @Override
+    public double getDiscountedPrice() {
+        return discountedPrice;
+    }
+
     public String getDownloadUrl() {
         return downloadUrl;
     }

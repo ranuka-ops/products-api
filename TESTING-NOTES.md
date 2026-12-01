@@ -1,0 +1,5 @@
+(A) `DigitalProductTest`, `ProductServiceTest`, and `InMemoryProductRepositoryTest` cover negative-price and 0–20% discount boundary rules, service-level `ProductNotFoundException` and save/delete orchestration, and real `HashMap` storage behaviour—where the Task 17 discount tests caught real bugs in `DigitalProduct` because rate validation was missing and `discountedPrice` was uninitialized in the constructor.
+
+(B) Mocking `ProductRepository` with `@Mock` in `ProductServiceTest` isolates `ProductService` from `InMemoryProductRepository`, meaning any test failure pinpoints a bug in the service logic rather than in the storage implementation.
+
+(C) The IntelliJ coverage report showed 75% line coverage (12/16 lines) on `ProductService`, 84% on `Product`, and 80% method coverage on `InMemoryProductRepository`, while `ProductService.getAllSummaries()`, `PhysicalProduct` (30% lines), and the controllers (`ProductController` at 25% lines and `CustomerController` at 0%) remain untested.
